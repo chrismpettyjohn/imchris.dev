@@ -1,14 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { NotFound } from '../components/NotFound';
 ---
 
 <Base title="Page not found">
-  <header class="page-header">
-    <p class="meta">404</p>
-    <h1>Page not found</h1>
-    <p class="lede">The page you're looking for doesn't exist or has moved.</p>
-    <ul class="inline-links">
-      <li><a class="button" href="/">Back to home</a></li>
-    </ul>
-  </header>
+  <NotFound />
 </Base>

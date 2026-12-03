@@ -11,6 +11,9 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.5"
+    "@astrojs/solid-js": "^7.1.6",
+    "astro": "^7.3.5",
+    "my-design-kit": "^0.1.1",
+    "solid-js": "^1.9.13"
   }
 }

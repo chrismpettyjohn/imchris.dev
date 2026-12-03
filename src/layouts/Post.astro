@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import { formatDate } from '../lib/posts';
+import { PostFooter, PostHeader } from '../components/PostChrome';
 
 interface Props {
   title: string;
@@ -14,24 +14,10 @@ const { title, description, date, linkedin } = Astro.props;
 
 <Base title={title} description={description} type="article">
   <article>
-    <header class="post-header">
-      <a class="back-top" href="/">← Back</a>
-      <time class="meta" datetime={date.toISOString()}>{formatDate(date)}</time>
-      <h1>{title}</h1>
-      <p class="lede">{description}</p>
-    </header>
-    <div class="prose">
+    <PostHeader title={title} description={description} date={date} />
+    <div class="dk-prose">
       <slot />
     </div>
   </article>
-  <div class="back">
-    <a href="/">← Back</a>
-    {
-      linkedin && (
-        <a class="button secondary" href={linkedin} rel="noopener">
-          Read on LinkedIn
-        </a>
-      )
-    }
-  </div>
+  <PostFooter linkedin={linkedin} />
 </Base>

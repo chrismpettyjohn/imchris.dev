@@ -8,14 +8,47 @@
   padding-top: clamp(20px, 5vw, 32px);
 }
 
-/* Posts */
-.post-empty {
-  margin: 0;
-  padding: 24px 0 0;
+/* Posts: a compact inset list, like an Apple grouped table. */
+#posts {
+  padding-bottom: clamp(32px, 6vw, 56px);
 }
 
-.post-sentinel {
-  height: 1px;
+#posts .dk-section-head {
+  margin-bottom: 12px;
+}
+
+.post-scroll {
+  --dk-post-scroll-height: 300px;
+  border: 0;
+  border-radius: var(--dk-radius-xl);
+  background: var(--dk-bg-subtle);
+  padding: 0 20px;
+}
+
+.post-scroll .dk-post-list a {
+  padding: 14px 0;
+}
+
+.post-scroll .dk-post-list > li:last-child a {
+  padding-bottom: 14px;
+}
+
+.post-scroll .dk-post-list > li + li {
+  border-color: var(--dk-hairline);
+}
+
+.post-scroll .dk-post-list h3 {
+  font-size: var(--dk-text-lg);
+  letter-spacing: -0.01em;
+  margin: 2px 0 4px;
+}
+
+.post-scroll .dk-post-list p {
+  font-size: var(--dk-text-md);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .post-hero .back-top {

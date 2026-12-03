@@ -23,26 +23,9 @@ import {
 
 function Posts(props: { posts: PostSummary[] }) {
   return (
-    <Section
-      id="posts"
-      heading="Posts"
-      aside={
-        <input
-          class="dk-search post-search"
-          type="search"
-          placeholder="Search posts"
-          aria-label="Search posts"
-          autocomplete="off"
-          hidden
-        />
-      }
-    >
+    <Section id="posts" heading="Posts">
       <div class="dk-post-scroll post-scroll">
         <PostList posts={props.posts} format={formatDate} />
-        <p class="dk-meta post-empty" hidden>
-          No posts match.
-        </p>
-        <div class="post-sentinel" aria-hidden="true" />
       </div>
     </Section>
   );
@@ -154,7 +137,6 @@ export function Home(props: { posts: PostSummary[] }) {
             </Button>
           </>
         }
-        lede="Senior software engineer with 15+ years shipping commerce, logistics and AI products at Nike, Apple and Mars. Currently at Walmart International."
       />
       <Show when={props.posts.length > 0}>
         <Posts posts={props.posts} />

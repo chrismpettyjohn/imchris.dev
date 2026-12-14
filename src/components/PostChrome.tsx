@@ -1,14 +1,13 @@
-import { Show } from 'solid-js';
 import { formatDate } from '../lib/posts';
-import { Button, Lede, Meta } from 'my-design-kit';
+import { Button, Lede, Meta } from '@ex-operato/design-kit';
 
 export function PostHeader(props: { title: string; description: string; date: Date }) {
   return (
-    <header class="dk-hero post-hero">
-      <a class="back-top" href="/">
+    <header className="dk-hero post-hero">
+      <a className="back-top" href="/">
         ← Back
       </a>
-      <Meta as="time" datetime={props.date.toISOString()}>
+      <Meta as="time" dateTime={props.date.toISOString()}>
         {formatDate(props.date)}
       </Meta>
       <h1>{props.title}</h1>
@@ -19,13 +18,13 @@ export function PostHeader(props: { title: string; description: string; date: Da
 
 export function PostFooter(props: { linkedin?: string }) {
   return (
-    <div class="back">
+    <div className="back">
       <a href="/">← Back</a>
-      <Show when={props.linkedin}>
+      {props.linkedin && (
         <Button variant="secondary" size="lg" href={props.linkedin} rel="noopener">
           Read on LinkedIn
         </Button>
-      </Show>
+      )}
     </div>
   );
 }

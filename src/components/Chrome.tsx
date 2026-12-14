@@ -1,5 +1,5 @@
 import { SITE } from '../site';
-import { Brand, Footer, Navbar, Portrait } from 'my-design-kit';
+import { Brand, Footer, Navbar, Portrait } from '@ex-operato/design-kit';
 
 export function SiteHeader(props: { home: boolean }) {
   return (

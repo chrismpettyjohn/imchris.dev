@@ -1,11 +1,14 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import solid from '@astrojs/solid-js';
+import react from '@astrojs/react';
 
 export default defineConfig({
   site: 'https://imchris.dev',
-  integrations: [sitemap(), solid()],
-  vite: { environments: { prerender: { resolve: { noExternal: ['my-design-kit'] } } } },
+  integrations: [sitemap(), react()],
+  vite: {
+    resolve: { dedupe: ['react', 'react-dom'] },
+    environments: { prerender: { resolve: { noExternal: ['@ex-operato/design-kit'] } } },
+  },
   redirects: { '/about': '/', '/blog': '/' },
   markdown: {
     shikiConfig: {

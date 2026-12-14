@@ -1,4 +1,4 @@
-import { Button, Hero } from 'my-design-kit';
+import { Button, Hero } from '@ex-operato/design-kit';
 
 export function NotFound() {
   return (

@@ -1,5 +1,4 @@
 import { SITE } from '../site';
-import { For, Show } from 'solid-js';
 import { brands } from '../data/brands';
 import { skills } from '../data/skills';
 import { formatDate } from '../lib/posts';
@@ -19,12 +18,12 @@ import {
   Timeline,
   TimelineItem,
   type PostSummary,
-} from 'my-design-kit';
+} from '@ex-operato/design-kit';
 
 function Posts(props: { posts: PostSummary[] }) {
   return (
     <Section id="posts" heading="Posts">
-      <div class="dk-post-scroll post-scroll">
+      <div className="dk-post-scroll post-scroll">
         <PostList posts={props.posts} format={formatDate} />
       </div>
     </Section>
@@ -33,24 +32,22 @@ function Posts(props: { posts: PostSummary[] }) {
 
 function Brands() {
   return (
-    <Section class="brands">
+    <Section className="brands">
       <Meta as="p">Trusted by teams at</Meta>
       <Marquee items={brands} label="Companies I've worked with">
         {(brand, copy) => (
           <>
-            <Show when={brand.src}>
+            {brand.src && (
               <img
-                class={brand.invertOnDark ? 'ink' : undefined}
+                className={brand.invertOnDark ? 'ink' : undefined}
                 src={brand.src}
                 alt={copy || brand.label ? '' : brand.name}
                 width={brand.width}
                 height={brand.height}
                 style={{ width: `${brand.width}px`, height: `${brand.height}px` }}
               />
-            </Show>
-            <Show when={brand.label}>
-              <span>{brand.label}</span>
-            </Show>
+            )}
+            {brand.label && <span>{brand.label}</span>}
           </>
         )}
       </Marquee>
@@ -71,9 +68,9 @@ function Experience() {
       }
     >
       <Timeline>
-        <For each={experience}>
-          {(job) => (
+        {experience.map((job) => (
             <TimelineItem
+              key={`${job.company}-${job.period}`}
               logo={
                 <LogoTile
                   src={job.logo}
@@ -85,20 +82,17 @@ function Experience() {
               title={job.title}
               meta={[job.company, job.period].filter(Boolean).join(' · ')}
             >
-              <Show when={job.description}>
-                <p>{job.description}</p>
-              </Show>
-              <Show when={job.achievements.length}>
+              {job.description && <p>{job.description}</p>}
+              {job.achievements.length > 0 && (
                 <ul>
-                  <For each={job.achievements}>{(item) => <li>{item}</li>}</For>
+                  {job.achievements.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
                 </ul>
-              </Show>
-              <Show when={job.tech.length}>
-                <Chips items={job.tech} />
-              </Show>
+              )}
+              {job.tech.length > 0 && <Chips items={job.tech} />}
             </TimelineItem>
-          )}
-        </For>
+        ))}
       </Timeline>
     </Section>
   );
@@ -108,13 +102,11 @@ function Skills() {
   return (
     <Section id="skills" heading="Technical stack" lede="The tools I reach for most.">
       <SpecGrid>
-        <For each={skills}>
-          {(group) => (
-            <Spec term={group.title} description={group.description}>
+        {skills.map((group) => (
+            <Spec key={group.title} term={group.title} description={group.description}>
               <Chips items={group.skills} />
             </Spec>
-          )}
-        </For>
+        ))}
       </SpecGrid>
     </Section>
   );
@@ -138,9 +130,7 @@ export function Home(props: { posts: PostSummary[] }) {
           </>
         }
       />
-      <Show when={props.posts.length > 0}>
-        <Posts posts={props.posts} />
-      </Show>
+      {props.posts.length > 0 && <Posts posts={props.posts} />}
       <Brands />
       <Experience />
       <Skills />
